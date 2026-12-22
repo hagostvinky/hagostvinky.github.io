@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS:GO Серверы</title>
+<style>
+  :root {
+    --bg: #1b1f23;
+    --panel: #23292f;
+    --accent: #f0a635;
+    --accent2: #5d9cec;
+    --text: #e8e6e3;
+    --muted: #9aa5b1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(180deg, #14181c, #1b1f23);
+    border-bottom: 3px solid var(--accent);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--accent); }
+  .hero {
+    text-align: center;
+    padding: 60px 5% 40px;
+    background:
+      linear-gradient(rgba(27,31,35,.85), rgba(27,31,35,.95)),
+      radial-gradient(circle at 50% 20%, #2d343b 0%, #1b1f23 70%);
+  }
+  .hero h1 { font-size: 42px; margin-bottom: 10px; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #14181c;
+    font-weight: 700;
+    padding: 13px 34px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(240,166,53,.35); }
+  section { padding: 50px 5%; }
+  h2 { font-size: 28px; margin-bottom: 26px; border-left: 5px solid var(--accent); padding-left: 14px; }
+  .servers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid #333b44;
+    border-radius: 10px;
+    padding: 24px;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card h3 { color: var(--accent); margin-bottom: 6px; font-size: 20px; }
+  .map { color: var(--accent2); font-size: 14px; margin-bottom: 12px; }
+  .info { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .bar { height: 8px; background: #333b44; border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #ffcf7a); }
+  .connect-btn {
+    width: 100%;
+    background: #2f3740;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 11px 0;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .connect-btn:hover { background: var(--accent); color: #14181c; }
+  .copied { color: var(--accent); font-size: 13px; text-align: center; margin-top: 8px; height: 18px; }
+  .rules li {
+    background: var(--panel);
+    border: 1px solid #333b44;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    list-style: none;
+  }
+  .rules li b { color: var(--accent); }
+  footer {
+    text-align: center;
+    padding: 26px 5%;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid #333b44;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CS<span>:GO</span> SERVERS</div>
+  <nav>
+    <a href="#servers">Серверы</a>
+    <a href="#rules">Правила</a>
+    <a href="#">Discord</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Заходи играть в <em>CS:GO</em></h1>
+  <p>Три сервера 24/7: паблик, ретейк и дезматч. Никакой CS2 — только классика на движке Source.</p>
+  <a class="btn" href="#servers">Выбрать сервер</a>
+</div>
+
+<section id="servers">
+  <h2>Наши серверы</h2>
+  <div class="servers">
+    <div class="card">
+      <h3>Public 24/7</h3>
+      <div class="map">Карта: de_dust2</div>
+      <div class="info">Классический паблик • 5 на 5 • FF off</div>
+      <div class="bar"><i style="width:78%"></i></div>
+      <div class="info">Онлайн: 7/10</div>
+      <button class="connect-btn" onclick="connect(this, 'connect 192.168.1.100:27015')">Подключиться</button>
+      <div class="copied" id="c0"></div>
+    </div>
+    <div class="card">
+      <h3>Retake Server</h3>
+      <div class="map">Карта: de_mirage</div>
+      <div class="info">Retake • 5 на 5 • быстрые раунды на переигрывание</div>
+      <div class="bar"><i style="width:60%"></i></div>
+      <div class="info">Онлайн: 6/10</div>
+      <button class="connect-btn" onclick="connect(this, 'connect 192.168.1.101:27015')">Подключиться</button>
+      <div class="copied" id="c1"></div>
+    </div>
+    <div class="card">
+      <h3>DeathMatch</h3>
+      <div class="map">Карта: de_inferno</div>
+      <div class="info">DM • бесконечный респавн • тренировка аима и флик-шотов</div>
+      <div class="bar"><i style="width:90%"></i></div>
+      <div class="info">Онлайн: 9/10</div>
+      <button class="connect-btn" onclick="connect(this, 'connect 192.168.1.102:27015')">Подключиться</button>
+      <div class="copied" id="c2"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Правила серверов</h2>
+  <ul class="rules">
+    <li><b>1.</b> Читы и багоюз — бан навсегда.</li>
+    <li><b>2.</b> Микрофонная болтовня и оскорбления — мут на 60 минут.</li>
+    <li><b>3.</b> Не блокируйте союзников и не мешайте игре команды.</li>
+    <li><b>4.</b> Уважайте админов — их слово последнее.</li>
+  </ul>
+</section>
+
+<footer>
+  © 2026 CS:GO Servers — фан-проект. CS:GO — товарный знак Valve Corporation. Сайт не связан с Valve.
+</footer>
+
+<script>
+function connect(btn, cmd) {
+  var out = btn.parentElement.querySelector('.copied');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(function () {
+      out.textContent = 'Команда скопирована: ' + cmd;
+    }).catch(function () {
+      out.textContent = 'Вставьте в консоль: ' + cmd;
+    });
+  } else {
+    out.textContent = 'Вставьте в консоль: ' + cmd;
+  }
+  setTimeout(function () { out.textContent = ''; }, 3500);
+}
+</script>
+
+</body>
+</html>
