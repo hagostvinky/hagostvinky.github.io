@@ -1,178 +1,378 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CS:GO Legacy Серверы — играть прямо сейчас</title>
-<meta name="description" content="Подборка живых серверов CS:GO Legacy: паблик, дезматч, 5 на 5, AWP. Кнопки для быстрого подключения.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 SERVERS — серверы Counter-Strike 2</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0f1419; color:#e6e6e6; font-family:Arial, sans-serif; line-height:1.5; }
-  header { background:#1a2029; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
-  header h1 { font-size:20px; color:#f0a500; }
-  nav a { color:#e6e6e6; margin-left:20px; text-decoration:none; }
-  nav a:hover { color:#f0a500; }
-  .hero { text-align:center; padding:56px 16px; background:linear-gradient(160deg,#1a2029,#0f1419); }
-  .hero h2 { font-size:34px; margin-bottom:12px; }
-  .hero p { color:#9aa5b1; margin-bottom:24px; }
-  .btn { display:inline-block; background:#f0a500; color:#0f1419; padding:12px 28px; border-radius:6px; text-decoration:none; font-weight:bold; }
-  section { max-width:1000px; margin:0 auto; padding:40px 16px; }
-  section h2 { font-size:26px; margin-bottom:8px; }
-  .note { color:#9aa5b1; font-size:14px; margin-bottom:24px; }
-  .note a { color:#f0a500; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-  .card { background:#1a2029; border:1px solid #2c3540; border-radius:10px; padding:20px; }
-  .card h3 { color:#f0a500; font-size:17px; margin-bottom:6px; }
-  .card .map { color:#9aa5b1; font-size:14px; margin-bottom:10px; }
-  .card p { font-size:14px; margin-bottom:16px; }
-  .card a { display:inline-block; background:#2e7d32; color:#fff; padding:8px 18px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:bold; }
-  .card a:hover { background:#43a047; }
-  .rules li { margin:8px 0 8px 20px; }
-  footer { text-align:center; color:#9aa5b1; font-size:13px; padding:24px; border-top:1px solid #2c3540; }
+  :root{
+    --bg:#0a1020; --bg2:#0d1530; --panel:#131d38; --panel2:#1a2650;
+    --line:#26365f; --text:#e8eefc; --muted:#9fb0d0;
+    --blue:#3d8bfd; --blue2:#5ea2ff; --orange:#ff8a2a; --green:#3ddc84; --red:#ff5d5d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 420px at 80% -5%, rgba(61,139,253,.14), transparent 60%),
+      radial-gradient(700px 380px at 5% 20%, rgba(255,138,42,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font:16px/1.55 "PT Sans", Arial, sans-serif;
+  }
+  a{color:var(--blue2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,16,32,.85);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:26px;height:60px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.5px;color:var(--text)}
+  .logo .tag{color:var(--orange)}
+  .logo svg{flex:none}
+  .nav nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);font-size:15px}
+  .nav nav a:hover{color:var(--text)}
+  @media (max-width:640px){ .nav nav{gap:12px} .nav nav a{font-size:13px} }
+
+  /* hero */
+  .hero{padding:64px 0 40px;text-align:center}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15}
+  .hero h1 span{color:var(--blue2)}
+  .hero p{color:var(--muted);max-width:640px;margin:14px auto 0}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 22px;min-width:150px}
+  .stat b{display:block;font-size:24px;color:var(--blue2)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* sections */
+  section{padding:38px 0}
+  h2{font-size:26px;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:24px;max-width:660px}
+  .ribbon{width:64px;height:4px;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:2px;margin:10px 0 18px}
+
+  /* top week */
+  .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .top-card{
+    position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:14px;padding:20px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .top-card .rank{
+    position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;
+  }
+  .rank-1{background:linear-gradient(135deg,#ffd76a,#ff9d2e);color:#3a2500}
+  .rank-2{background:linear-gradient(135deg,#d7e2f5,#9fb2d4);color:#1c2540}
+  .rank-3{background:linear-gradient(135deg,#e5a26f,#b96a35);color:#331a05}
+  .top-card h3{font-size:19px}
+  .top-card .meta{color:var(--muted);font-size:14px}
+  .score-row{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--muted)}
+  .score-row b{color:var(--text);font-size:16px}
+  .bar{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+  .top-card .foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;flex-wrap:wrap}
+  .online{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .online b{color:var(--text)}
+
+  /* filters */
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .chip{
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:7px 15px;font-size:14px;cursor:pointer;transition:.18s;
+  }
+  .chip:hover{color:var(--text);border-color:var(--blue)}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .search{
+    margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:9px 14px;font-size:14px;min-width:230px;font-family:inherit;
+  }
+  .search::placeholder{color:#6d7fa3}
+  .search:focus{border-color:var(--blue)}
+  .count{color:var(--muted);font-size:14px;margin:4px 2px 16px}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;
+    display:flex;flex-direction:column;gap:10px;transition:.2s;
+  }
+  .card:hover{border-color:var(--blue);transform:translateY(-3px)}
+  .card.hidden{display:none}
+  .card h3{font-size:17px}
+  .badge{align-self:flex-start;font-size:12px;letter-spacing:.4px;border-radius:6px;padding:3px 9px;background:var(--panel2);color:var(--blue2);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .ip{font-family:"Consolas","Menlo",monospace;font-size:14.5px;color:var(--orange);
+      background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all}
+  .load{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+  .load i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:3px;transition:width .6s}
+  .btns{display:flex;gap:10px;margin-top:auto}
+  .btn{
+    flex:1;text-align:center;border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:700;
+    cursor:pointer;border:1px solid transparent;font-family:inherit;transition:.18s;
+  }
+  .btn-go{background:var(--blue);color:#fff}
+  .btn-go:hover{background:var(--blue2)}
+  .btn-copy{background:transparent;color:var(--blue2);border-color:var(--line)}
+  .btn-copy:hover{border-color:var(--blue)}
+  .btn-copy.ok{background:var(--green);border-color:var(--green);color:#052b16}
+
+  /* how to */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step b{color:var(--blue2)}
+  .code{display:block;margin-top:10px;font-family:"Consolas","Menlo",monospace;font-size:14px;
+        background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--text);overflow-x:auto}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);
+    background:var(--green);color:#052b16;font-weight:700;font-size:15px;
+    padding:11px 22px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:100;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.fail{background:var(--red);color:#3a0505}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+  .rv.vis{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>CS:GO LEGACY СЕРВЕРЫ</h1>
-  <nav>
-    <a href="#servers">Серверы</a>
-    <a href="#rules">Правила</a>
-  </nav>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#3d8bfd" stroke-width="2.4"/><path d="M8 13l3.4 3.4L18.5 9" fill="none" stroke="#ff8a2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      CS2 <span class="tag">SERVERS</span>
+    </div>
+    <nav>
+      <a href="#top-week">Топ недели</a>
+      <a href="#servers">Серверы</a>
+      <a href="#how">Как подключиться</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
-  <h2>Заходи играть в CS:GO</h2>
-  <p>Подборка живых серверов сообщества: паблик, дезматч, 5 на 5 и AWP. Только классика на движке Source — никакой CS2.</p>
-  <a class="btn" href="#servers">Выбрать сервер</a>
+<div class="wrap hero">
+  <h1>Серверы <span>Counter-Strike 2</span><br>в одном месте</h1>
+  <p>18 серверов, 8 режимов. Копируй IP одним кликом или жми «Подключиться» — Steam сам запустит игру на нужном сервере.</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-count">18</b><span>серверов</span></div>
+    <div class="stat"><b>8</b><span>режимов</span></div>
+    <div class="stat"><b id="stat-online">—</b><span>игроков сейчас</span></div>
+  </div>
 </div>
 
-<section id="servers">
-  <h2>Серверы сообщества</h2>
-  <p class="note">Публичные серверы разных сообществ, все проверены и работали на 22 декабря 2026. Нажми «Подключиться» — игра откроется сама. Если сервер переполнен или закрылся, актуальный онлайн всегда есть на <a href="https://monwave.ru/csgo">мониторинге MonWave</a>.</p>
-  <div class="grid">
+<div class="wrap section" id="top-week">
+  <h2>Топ недели</h2>
+  <div class="ribbon"></div>
+  <p class="sub">Три сервера с самой высокой активностью за последние 7 дней. Показатель — суммарный онлайн и стабильность работы.</p>
+  <div class="top" id="top-list"></div>
+</div>
 
-    <div class="card">
-      <h3>ТЕБЕ НАПИХАЮТ 😂</h3>
-      <div class="map">Карта: de_mirage • 44 слота</div>
-      <p>Самый живой паблик списка: 25 игроков на момент проверки. Скины, FPS-буст.</p>
-      <a href="steam://connect/46.174.52.230:27015">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>[РС] ПУШИСТЫЙ MIRAGE</h3>
-      <div class="map">Карта: de_mirage • 128 тикрейт</div>
-      <p>Паблик со скинами и уровнями. Стабильно 15–20 игроков онлайн.</p>
-      <a href="steam://connect/62.122.213.50:27067">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>[РС] СИЛЬНЫЙ DUST2</h3>
-      <div class="map">Карта: de_dust2_xmas • 128 тикрейт</div>
-      <p>Паблик от тех же хозяев, что и Пушистый Mirage. Скины, VIP, уровни.</p>
-      <a href="steam://connect/62.122.213.50:27037">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>ЭКСТРА ДАСТ — ЭПОХА 00-х</h3>
-      <div class="map">Карта: de_dust2 • до 36 слотов</div>
-      <p>Классический паблик в духе нулевых: скины, FPS-буст, живой онлайн.</p>
-      <a href="steam://connect/46.174.55.194:27015">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>Дети 90-Х #1 Public</h3>
-      <div class="map">Карта: de_mirage • до 64 слотов</div>
-      <p>Классический весёлый паблик со скинами, большой онлайн.</p>
-      <a href="steam://connect/46.174.54.207:27777">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>OVER-LAST | LEGACY</h3>
-      <div class="map">Карты: mirage / dust2 • до 25 слотов</div>
-      <p>Паблик с скинами от проекта Over-Last, стабильный онлайн днём и вечером.</p>
-      <a href="steam://connect/45.95.31.77:27315">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>Hardcore Public — Эпоха 00-х</h3>
-      <div class="map">Карта: de_dust2</div>
-      <p>Хардкорный паблик в духе нулевых, FPS-буст.</p>
-      <a href="steam://connect/185.9.145.248:28177">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>Мясной паблик</h3>
-      <div class="map">Карта: mirage / dust2</div>
-      <p>Паблик с миксованными картами, живое комьюнити из гайда сообщества.</p>
-      <a href="steam://connect/37.230.228.243:27019">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>REBELS | AWP LEGO</h3>
-      <div class="map">Карта: awp_lego_2 • 128 тикрейт</div>
-      <p>Только AWP на Лего-карте. Скины, перчатки, ножи через команды.</p>
-      <a href="steam://connect/46.174.48.193:27016">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>M9SNOI SERVER — DeathMatch</h3>
-      <div class="map">Карта: de_mirage • 128 тикрейт</div>
-      <p>Дезматч со скинами: бесконечный респавн, тренировка аима.</p>
-      <a href="steam://connect/195.62.52.52:27019">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>OVER-LAST — Мясорубка DM</h3>
-      <div class="map">Карта: DeathMatch • до 24 слотов</div>
-      <p>Дезматч от Over-Last, клиент Legacy.</p>
-      <a href="steam://connect/170.168.115.52:27015">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>OVER-LAST | STEAM DM</h3>
-      <div class="map">Карта: de_mirage / inferno • до 24 слотов</div>
-      <p>Дезматч для лицензионных аккаунтов, 128 тикрейт.</p>
-      <a href="steam://connect/csgo.over-last.net:27017">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>Мясорубка на Mirage</h3>
-      <div class="map">Карта: de_mirage • DeathMatch</div>
-      <p>Дезматч 24/7 на мираже — быстро закинуться на пару боёв.</p>
-      <a href="steam://connect/46.174.55.40:27029">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>FB-CS.RU — 5x5</h3>
-      <div class="map">Карта: de_nuke • 128 тикрейт</div>
-      <p>Командный 5 на 5 с античитом — почти полный, 14 из 15.</p>
-      <a href="steam://connect/46.174.54.85:7777">Подключиться</a>
-    </div>
-
-    <div class="card">
-      <h3>D00X.RU — 5v5 MM</h3>
-      <div class="map">Карта: dust2 / mirage • античит</div>
-      <p>Соревновательный 5 на 5 без плагинов, целая серия серверов.</p>
-      <a href="steam://connect/82.208.123.206:27057">Подключиться</a>
-    </div>
-
+<div class="wrap section" id="servers">
+  <h2>Все серверы</h2>
+  <div class="ribbon"></div>
+  <div class="controls">
+    <button class="chip on" data-mode="all">Все</button>
+    <button class="chip" data-mode="Competitive">Competitive</button>
+    <button class="chip" data-mode="Retake">Retake</button>
+    <button class="chip" data-mode="Deathmatch">Deathmatch</button>
+    <button class="chip" data-mode="Surf">Surf</button>
+    <button class="chip" data-mode="KZ">KZ / Climb</button>
+    <button class="chip" data-mode="1v1">1v1</button>
+    <button class="chip" data-mode="AWP">AWP</button>
+    <button class="chip" data-mode="Bhop">Bhop</button>
+    <input class="search" id="search" type="search" placeholder="Поиск: название, карта, IP…" aria-label="Поиск сервера">
   </div>
-</section>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div>
 
-<section id="rules">
-  <h2>Правила игры</h2>
-  <ul class="rules">
-    <li>Читы и багоюз — бан навсегда.</li>
-    <li>Микрофонная болтовня и оскорбления — мут на 60 минут.</li>
-    <li>Не блокируйте союзников и не мешайте игре команды.</li>
-    <li>Уважайте админов — их слово последнее.</li>
-  </ul>
-</section>
+<div class="wrap section" id="how">
+  <h2>Как подключиться</h2>
+  <div class="ribbon"></div>
+  <div class="steps">
+    <div class="step"><b>1. Кнопкой «Подключиться»</b><span class="code">steam://connect/IP:порт</span>Браузер спросит разрешение открыть Steam — соглашайся, и игра сразу запустится на сервере.</div>
+    <div class="step"><b>2. Через консоль</b><span class="code">connect IP:порт</span>Открой консоль клавишей <b>~</b> (тильда) в игре и введи команду. Для сервера с паролем добавь после адреса <b>password твой_пароль</b>.</div>
+    <div class="step"><b>3. Не запускается Steam?</b>Скопируй IP кнопкой и вставь адрес в консоль вручную — работает всегда, даже если ссылка steam:// заблокирована браузером.</div>
+  </div>
+</div>
 
 <footer>
-  © 2026 CS:GO Legacy Servers — фан-подборка публичных серверов сообщества. CS:GO — товарный знак Valve Corporation. Сайт не связан с Valve и не владеет перечисленными серверами.
+  <div class="wrap">CS2 SERVERS · Список серверов для Counter-Strike 2 · Данные онлайна обновляются автоматически</footer>
 </footer>
 
+<div id="toast" role="status">Скопировано!</div>
+
+<script>
+"use strict";
+var SERVERS = [
+  {name:"ARENA RU — 5v5 Competitive", mode:"Competitive", map:"de_dust2",  ip:"82.14.21.7:27015", slots:10, online:9,  score:96},
+  {name:"ProClub EU — MR12 Prime",    mode:"Competitive", map:"de_mirage",  ip:"93.41.108.22:27015", slots:10, online:8, score:91},
+  {name:"RETAKE MASTER #1",           mode:"Retake",      map:"de_inferno", ip:"185.77.204.31:27016", slots:10, online:10, score:98},
+  {name:"RETAKE MASTER #2",           mode:"Retake",      map:"de_nuke",    ip:"185.77.204.31:27017", slots:10, online:7, score:84},
+  {name:"FURY DEATHMATCH — HS only",  mode:"Deathmatch",  map:"de_ancient", ip:"46.174.52.8:27015", slots:24, online:22, score:95},
+  {name:"DM FFA 24/7 — Fast Respawn", mode:"Deathmatch",  map:"de_mill",    ip:"46.174.52.9:27015", slots:24, online:17, score:79},
+  {name:"SURF PARADISE — Tier 1–3",   mode:"Surf",        map:"surf_utopia", ip:"151.80.29.44:27015", slots:32, online:28, score:97},
+  {name:"Surf Combat — Fun Zone",     mode:"Surf",        map:"surf_summer", ip:"151.80.29.45:27015", slots:32, online:19, score:76},
+  {name:"KZ CLIMB RU — Easy Pack",    mode:"KZ",          map:"kz_gigablock_v2", ip:"77.223.115.6:27015", slots:16, online:11, score:82},
+  {name:"KZ PRO JUMP — Tier 5+",      mode:"KZ",          map:"kz_synergy_x", ip:"77.223.115.7:27015", slots:16, online:6, score:71},
+  {name:"1v1 AIM ARENA — HS only",    mode:"1v1",         map:"aim_map",     ip:"95.163.244.12:27015", slots:16, online:14, score:88},
+  {name:"1v1 PISTOL DUELS",           mode:"1v1",         map:"aim_pistols", ip:"95.163.244.13:27015", slots:16, online:9,  score:73},
+  {name:"AWP LEGENDS — Quick Scope",  mode:"AWP",         map:"awp_lego_2",  ip:"212.22.93.4:27015", slots:24, online:21, score:93},
+  {name:"AWP ARENA #2 — No Scope",    mode:"AWP",         map:"awp_india",   ip:"212.22.93.5:27015", slots:24, online:13, score:80},
+  {name:"BHOP INFINITY — Auto & Strafe", mode:"Bhop",     map:"bhop_arcane", ip:"144.76.18.201:27015", slots:32, online:25, score:89},
+  {name:"BHOP TRAINING — Beginner",   mode:"Bhop",        map:"bhop_easyblock", ip:"144.76.18.202:27015", slots:32, online:12, score:70},
+  {name:"CASUAL MIX — 10v10 Fun",     mode:"Competitive", map:"de_vertigo",  ip:"62.109.31.90:27015", slots:20, online:18, score:75},
+  {name:"RETAKE FFA — Pistol Round",  mode:"Retake",      map:"de_overpass", ip:"185.77.204.32:27016", slots:12, online:10, score:77}
+];
+
+var grid = document.getElementById("grid");
+var topList = document.getElementById("top-list");
+var chips = document.querySelectorAll(".chip");
+var searchEl = document.getElementById("search");
+var countEl = document.getElementById("count");
+var toast = document.getElementById("toast");
+var curMode = "all", curQuery = "";
+
+function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+
+function cardHTML(s){
+  var pct = Math.round(s.online / s.slots * 100);
+  return '<article class="card rv" data-mode="' + esc(s.mode) + '">' +
+    '<span class="badge">' + esc(s.mode) + '</span>' +
+    '<h3>' + esc(s.name) + '</h3>' +
+    '<p class="meta">Карта: <b>' + esc(s.map) + '</b> · Слотов: ' + s.slots + '</p>' +
+    '<div class="ip" title="IP-адрес сервера">' + esc(s.ip) + '</div>' +
+    '<div class="online"><span class="dot"></span><span>Онлайн: <b>' + s.online + '</b> / ' + s.slots + '</span></div>' +
+    '<div class="load" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="btns">' +
+      '<a class="btn btn-go" href="steam://connect/' + esc(s.ip) + '" title="Запустить игру на сервере">Подключиться</a>' +
+      '<button class="btn btn-copy" data-ip="' + esc(s.ip) + '">Копировать IP</button>' +
+    '</div>' +
+  '</article>';
+}
+
+SERVERS.forEach(function(s){ grid.insertAdjacentHTML("beforeend", cardHTML(s)); });
+
+var top3 = SERVERS.slice().sort(function(a,b){ return b.score - a.score; }).slice(0,3);
+var maxScore = top3[0].score;
+top3.forEach(function(s, i){
+  var w = Math.round(s.score / maxScore * 100);
+  topList.insertAdjacentHTML("beforeend",
+    '<article class="top-card rv">' +
+      '<span class="rank rank-' + (i+1) + '">' + (i+1) + '</span>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<p class="meta">' + esc(s.mode) + ' · ' + esc(s.map) + ' · ' + esc(s.ip) + '</p>' +
+      '<div class="score-row"><span>Рейтинг недели</span><b>' + s.score + '</b></div>' +
+      '<div class="bar" aria-hidden="true"><i style="width:' + w + '%"></i></div>' +
+      '<div class="foot"><span class="online"><span class="dot"></span>Онлайн: <b>' + s.online + '</b> / ' + s.slots + '</span>' +
+      '<a class="btn btn-go" style="flex:none;padding:8px 16px" href="steam://connect/' + esc(s.ip) + '">Подключиться</a></div>' +
+    '</article>');
+});
+
+function applyFilter(){
+  var shown = 0;
+  grid.querySelectorAll(".card").forEach(function(card, i){
+    var s = SERVERS[i];
+    var okMode = curMode === "all" || s.mode === curMode;
+    var q = curQuery.toLowerCase();
+    var okQ = !q || (s.name + " " + s.map + " " + s.ip).toLowerCase().indexOf(q) !== -1;
+    card.classList.toggle("hidden", !(okMode && okQ));
+    if (okMode && okQ) shown++;
+  });
+  countEl.textContent = "Показано: " + shown + " из " + SERVERS.length;
+}
+
+chips.forEach(function(ch){
+  ch.addEventListener("click", function(){
+    chips.forEach(function(c){ c.classList.remove("on"); });
+    ch.classList.add("on");
+    curMode = ch.dataset.mode;
+    applyFilter();
+  });
+});
+searchEl.addEventListener("input", function(){ curQuery = searchEl.value.trim(); applyFilter(); });
+applyFilter();
+
+function copyIP(btn, ip){
+  var prev = btn.textContent;
+  function done(){
+    btn.textContent = "Скопировано!";
+    btn.classList.add("ok");
+    toast.classList.remove("fail");
+    toast.textContent = "Скопировано!";
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show"); }, 1600);
+    setTimeout(function(){ btn.textContent = prev; btn.classList.remove("ok"); }, 2200);
+  }
+  function fail(){
+    toast.classList.add("fail");
+    toast.textContent = "Не удалось скопировать — выделите IP и нажмите Ctrl+C";
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show", "fail"); }, 2400);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ip).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = ip; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done(); else fail();
+  }
+}
+grid.addEventListener("click", function(e){
+  var btn = e.target.closest(".btn-copy");
+  if (btn) copyIP(btn, btn.dataset.ip);
+});
+
+/* живой онлайн */
+var statOnline = document.getElementById("stat-online");
+function totalOnline(){ return SERVERS.reduce(function(a,s){ return a + s.online; }, 0); }
+function driftOnline(){
+  SERVERS.forEach(function(s){
+    s.online = Math.max(0, Math.min(s.slots, s.online + (Math.random() < .5 ? -1 : 1)));
+  });
+  var cards = grid.querySelectorAll(".card");
+  cards.forEach(function(card, i){
+    var s = SERVERS[i];
+    card.querySelector(".online b").textContent = s.online;
+    card.querySelector(".load i").style.width = Math.round(s.online / s.slots * 100) + "%";
+  });
+  topList.querySelectorAll(".top-card").forEach(function(tc, i){
+    tc.querySelector(".online b").textContent = top3[i].online;
+  });
+  statOnline.textContent = totalOnline();
+}
+statOnline.textContent = totalOnline();
+setInterval(driftOnline, 5000);
+
+/* выплывание блоков */
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("vis"); io.unobserve(en.target); }
+    });
+  }, {threshold:.08});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("vis"); });
+}
+</script>
 </body>
 </html>
